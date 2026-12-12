@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Matthew FIT">
+  <defs><clipPath id="tile"><rect width="120" height="120" rx="28"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="120" height="120" fill="#335757"/>
+    <rect width="60" height="30" fill="#ACC1EE"/>
+    <rect x="60" width="60" height="30" fill="#56293C"/>
+    <path d="M 30 54 A 30 30 0 0 0 90 54" fill="none" stroke="#F0DEAC" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>
