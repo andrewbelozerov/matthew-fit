@@ -786,7 +786,9 @@ mount(document.getElementById('fit'),profile,palette,figures,identity,logo,menuW
 :root{--menu-pad:max(4px,env(safe-area-inset-top));--menu-edge:max(16px,env(safe-area-inset-left),env(safe-area-inset-right),calc(50vw - 464px));--menu-top:calc(var(--menu-pad) + 50px);scroll-padding-top:var(--menu-top);scrollbar-gutter:stable}
 html.fit-open{overflow:hidden}
 #fit{padding-top:0}
-#fit header.fit-header{position:sticky;top:0;z-index:90;flex:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;align-self:center;background:var(--bg);margin:0 0 6px;width:100vw;max-width:none;padding:var(--menu-pad) var(--menu-edge) 4px;min-height:0}
+#fit header.fit-header{position:sticky;top:0;z-index:90;flex:none;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;align-self:stretch;background:var(--bg);margin:0 0 6px;width:100%;max-width:100%;padding:var(--menu-pad) 0 4px;min-height:0;min-width:0}
+#fit>main{width:100%;min-width:0}
+#fit .palette-select{max-width:100%;text-overflow:ellipsis}
 #fit .fit-header strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #fit .fit-header .menu-trigger{flex:none;display:grid;place-items:center;padding:0;width:44px;height:44px;min-height:44px;border-radius:12px;color:var(--fg);background:transparent}
 #fit .fit-header .menu-trigger svg{width:22px;height:22px}
