@@ -2,9 +2,32 @@
 import json, pathlib, threading, http.server, functools, re, time, os
 from playwright.sync_api import sync_playwright, expect
 ROOT=pathlib.Path(__file__).resolve().parents[2]
-server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
-threading.Thread(target=server.serve_forever,daemon=True).start()
-url=f"http://127.0.0.1:{server.server_port}/"
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Cache-Control","no-store")
+        super().end_headers()
+def start_server(port=0):
+    srv=http.server.ThreadingHTTPServer(("127.0.0.1",port),functools.partial(Handler,directory=str(ROOT)))
+    threading.Thread(target=srv.serve_forever,daemon=True).start()
+    return srv
+server=start_server()
+port=server.server_port
+url=f"http://127.0.0.1:{port}/"
+def offline_reload(page,ctx,engine):
+    global server
+    if engine=="chromium":
+        ctx.set_offline(True)
+        try:page.reload(wait_until="load")
+        finally:ctx.set_offline(False)
+        return "browser-offline"
+    # Playwright WebKit context.set_offline + reload gave an engine internal error.
+    # Stop the origin entirely instead; no-store prohibits relying on HTTP cache.
+    server.shutdown()
+    server.server_close()
+    try:
+        page.reload(wait_until="load")
+        return "origin-disconnected"
+    finally:server=start_server(port)
 results=[]
 screens=pathlib.Path("ux-screens")
 screens.mkdir(exist_ok=True)
@@ -106,10 +129,10 @@ def run(browser,engine,width,height,theme):
     page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller",timeout=15000)
     cache=page.evaluate("async()=>await caches.keys()")
     assert any(k.endswith("-1.6.9") for k in cache),cache
-    ctx.set_offline(True);page.reload(wait_until="load");action(page,"mode:colors")
+    offline_mode=offline_reload(page,ctx,engine);action(page,"mode:colors")
     expect(page.locator("#palette-color")).to_have_value("Глубокая зима · персональная")
     assert not errors,errors
-    results.append({"engine":engine,"width":width,"height":height,"theme":theme,"status":"PASS"})
+    results.append({"engine":engine,"width":width,"height":height,"theme":theme,"offline":offline_mode,"status":"PASS"})
     ctx.close()
 if __name__=="__main__":
     try:
@@ -130,6 +153,7 @@ if __name__=="__main__":
                 finally:browser.close()
     finally:
         server.shutdown()
+        server.server_close()
         pathlib.Path("ux-browser-results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
         print(json.dumps(results,ensure_ascii=False,indent=2))
     assert len(results)==12 and all(r["status"]=="PASS" for r in results),"Browser acceptance failed"
