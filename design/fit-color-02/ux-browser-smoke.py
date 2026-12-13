@@ -142,6 +142,59 @@ def run(browser,engine,width,height,theme):
     assert not errors,errors
     results.append({"engine":engine,"width":width,"height":height,"theme":theme,"offline":offline_mode,"status":"PASS"})
     ctx.close()
+def upgrade(browser,engine):
+    global server,ROOT,url
+    import tempfile,subprocess,shutil
+    original=ROOT
+    baseline="adbede19e9a72523fc64ecf6fb3c802cb906b14f"
+    assets=["index.html","sw.js","manifest.webmanifest","icons/apple-touch-icon.png","icons/favicon.ico","icons/favicon.svg","icons/icon-192.png","icons/icon-512.png","icons/maskable-192.png","icons/maskable-512.png"]
+    server.shutdown();server.server_close()
+    with tempfile.TemporaryDirectory() as tmp:
+        ROOT=pathlib.Path(tmp)
+        for f in assets:
+            dest=ROOT/f;dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(subprocess.check_output(["git","show",baseline+":"+f],cwd=original))
+        server=start_server()
+        url=f"http://127.0.0.1:{server.server_port}/"
+        ctx=browser.new_context(viewport={"width":390,"height":844})
+        ctx.add_init_script("localStorage.setItem('matthew.fit.preview.welcome.v1','1')")
+        try:
+            page=ctx.new_page();page.goto(url,wait_until="load")
+            expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.5")
+            page.wait_for_function("!!navigator.serviceWorker.controller",timeout=20000)
+            menu(page);action(page,"settings")
+            page.locator("#person-name").fill("QA upgrade")
+            page.locator("#person-category").select_option("boy")
+            page.locator("#person-age").fill("11")
+            page.locator("#person-color").select_option("Глубокая зима · персональная")
+            page.locator("#m-height").fill("150")
+            action(page,"profile-save");close(page)
+            menu(page);action(page,"settings");page.locator("#m-height").fill("153")
+            for f in assets:shutil.copyfile(original/f,ROOT/f)
+            page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
+            page.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting",timeout=20000)
+            expect(page.locator("#m-height")).to_have_value("153")
+            expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.5")
+            action(page,"profile-save");close(page)
+            saved=page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')")
+            assert json.loads(saved)["measurements"]["height"]["value"]==153
+            page.close()
+            page=ctx.new_page()
+            # No old controlled client remains; activation is asynchronous.
+            for _ in range(10):
+                page.goto(url,wait_until="load")
+                if page.locator('meta[name="fit-build"]').get_attribute("content")=="1.6.10":break
+                page.close();time.sleep(.25);page=ctx.new_page()
+            expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.10")
+            page.wait_for_function("!!navigator.serviceWorker.controller",timeout=20000)
+            assert page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')")==saved
+            action(page,"mode:colors")
+            expect(page.locator("#palette-color")).to_have_value("Глубокая зима · персональная")
+            assert not any(k.endswith("-1.6.5") for k in page.evaluate("async()=>await caches.keys()"))
+            results.append({"engine":engine,"test":"upgrade 1.6.5 to 1.6.10","status":"PASS"})
+        finally:
+            ctx.close();server.shutdown();server.server_close()
+            ROOT=original;server=start_server(port);url=f"http://127.0.0.1:{port}/"
 if __name__=="__main__":
     try:
         with sync_playwright() as p:
@@ -158,10 +211,12 @@ if __name__=="__main__":
                                         try:pg.screenshot(path=str(screens/f"FAIL-{engine}-{width}-{theme}.png"))
                                         except Exception:pass
                                     c.close()
+                    try:upgrade(browser,engine)
+                    except Exception as exc:results.append({"engine":engine,"test":"upgrade 1.6.5 to 1.6.10","status":"FAIL","error":str(exc)})
                 finally:browser.close()
     finally:
         server.shutdown()
         server.server_close()
         pathlib.Path("ux-browser-results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
         print(json.dumps(results,ensure_ascii=False,indent=2))
-    assert len(results)==12 and all(r["status"]=="PASS" for r in results),"Browser acceptance failed"
+    assert len(results)==14 and all(r["status"]=="PASS" for r in results),"Browser acceptance failed"
