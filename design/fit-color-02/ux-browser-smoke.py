@@ -27,13 +27,14 @@ def offline_reload(page,ctx,engine):
         return "browser-offline"
     # Playwright WebKit context.set_offline + reload gave an engine internal error.
     # Stop the origin entirely instead; no-store prohibits relying on HTTP cache.
+    origin_port=server.server_port
     server.shutdown()
     server.server_close()
     try:
         page.reload(wait_until="load")
         assert page.evaluate("!!navigator.serviceWorker.controller")
         return "origin-disconnected"
-    finally:server=start_server(port)
+    finally:server=start_server(origin_port)
 results=[]
 screens=pathlib.Path("ux-screens")
 screens.mkdir(exist_ok=True)
