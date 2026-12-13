@@ -11,3 +11,5 @@ Final index blob 905d23208bf154a1abaa3392596f35aeee260173, worker d4c2c49fe6f500
  
 ## Real browser verification
 Run 49166153755: 12 full browser cases on final HTML/worker. Run 49166251997: additionally two real upgrade tests from pinned baseline commit adbede19e9a72523fc64ecf6fb3c802cb906b14f, waiting worker while editor open, save, close old clients, new version and preserved profile, cleanup old cache. Screens retained as CI artifact. Results must be read from completed workflow; queued/running is not PASS. No native iPhone install or OS keyboard validation. HOLD until evidence and owner acceptance.
+
+Run 49166153755 completed SUCCESS: all 12 full-browser cases PASS, including Chromium offline mode and WebKit disconnected-origin reload with no-store HTTP headers, all nine cache entries verified. This confirms the combined worker/test-origin hardening, but does not uniquely isolate the original failure cause. Upgrade run 49166251997 remains separate; no release authorization.
