@@ -15,7 +15,8 @@
     "membership": "Every original swatch referenced exactly once; exact duplicate personal white represented by one family with two source references.",
     "roles": "Editorial wardrobe roles, not scientific classifications. Existing personal roles preserved except exact white duplicate displayed in base.",
     "color": "No generated or modified HEX. Families are named collections of discrete samples, not continuous ranges.",
-    "pastel": "Keep existing textual note; do not invent HEX."
+    "pastel": "Keep existing textual note; do not invent HEX.",
+    "displayOrder": "Standard family samples ordered by decreasing OKLab lightness; personal sample order unchanged. Groups displayed base, accent, neutral, less_preferred for personal; neutral, base, accent for standard as declared."
   },
   "palettes": {
     "Глубокая зима · персональная": {
@@ -670,8 +671,8 @@
             "chromatic:21"
           ],
           "samples": [
-            "#9A7352",
-            "#AB907D"
+            "#AB907D",
+            "#9A7352"
           ]
         },
         {
@@ -720,8 +721,8 @@
             "chromatic:12"
           ],
           "samples": [
-            "#BFDA91",
-            "#C7DD81"
+            "#C7DD81",
+            "#BFDA91"
           ]
         },
         {
@@ -1003,8 +1004,8 @@
             "chromatic:4"
           ],
           "samples": [
-            "#F68771",
-            "#FCBA89"
+            "#FCBA89",
+            "#F68771"
           ]
         },
         {
@@ -1015,8 +1016,8 @@
             "chromatic:3"
           ],
           "samples": [
-            "#F87B5C",
-            "#F4918E"
+            "#F4918E",
+            "#F87B5C"
           ]
         },
         {
@@ -1041,8 +1042,8 @@
             "chromatic:15"
           ],
           "samples": [
-            "#36C6B8",
-            "#59D4CD"
+            "#59D4CD",
+            "#36C6B8"
           ]
         },
         {
@@ -1073,8 +1074,8 @@
             "chromatic:6"
           ],
           "samples": [
-            "#FA8927",
-            "#F9AD26"
+            "#F9AD26",
+            "#FA8927"
           ]
         },
         {
@@ -1085,8 +1086,8 @@
             "chromatic:8"
           ],
           "samples": [
-            "#FDCE3E",
-            "#FCE765"
+            "#FCE765",
+            "#FDCE3E"
           ]
         },
         {
@@ -1311,8 +1312,8 @@
             "chromatic:1"
           ],
           "samples": [
-            "#F12E1D",
-            "#FD6844"
+            "#FD6844",
+            "#F12E1D"
           ]
         },
         {
@@ -1352,9 +1353,9 @@
           ],
           "samples": [
             "#79E8B0",
-            "#05AB86",
+            "#12E0D8",
             "#13C8B9",
-            "#12E0D8"
+            "#05AB86"
           ]
         },
         {
@@ -1686,8 +1687,8 @@
             "chromatic:7"
           ],
           "samples": [
-            "#CF95C1",
             "#C4A1C0",
+            "#CF95C1",
             "#A87AA3"
           ]
         },
@@ -1705,18 +1706,26 @@
         },
         {
           "role": "base",
-          "name": "Голубой и синий",
+          "name": "Голубой",
+          "members": [
+            "chromatic:11",
+            "chromatic:12"
+          ],
+          "samples": [
+            "#B1D3EC",
+            "#84C0E4"
+          ]
+        },
+        {
+          "role": "base",
+          "name": "Васильковый и синий",
           "members": [
             "chromatic:10",
-            "chromatic:11",
-            "chromatic:12",
             "chromatic:13",
             "chromatic:14"
           ],
           "samples": [
             "#9CA7DE",
-            "#B1D3EC",
-            "#84C0E4",
             "#7499D6",
             "#6F85B7"
           ]
@@ -2014,9 +2023,9 @@
           ],
           "samples": [
             "#C6B7B4",
+            "#7E5855",
             "#605752",
-            "#654C52",
-            "#7E5855"
+            "#654C52"
           ]
         },
         {
@@ -2069,18 +2078,26 @@
         },
         {
           "role": "base",
-          "name": "Голубой и синий",
+          "name": "Светлый голубой",
+          "members": [
+            "chromatic:10",
+            "chromatic:11"
+          ],
+          "samples": [
+            "#A8C9E2",
+            "#7CABCC"
+          ]
+        },
+        {
+          "role": "base",
+          "name": "Синий и барвинок",
           "members": [
             "chromatic:9",
-            "chromatic:10",
-            "chromatic:11",
             "chromatic:12",
             "chromatic:13"
           ],
           "samples": [
             "#7F8BC6",
-            "#A8C9E2",
-            "#7CABCC",
             "#567FA1",
             "#4A71B1"
           ]
@@ -2093,8 +2110,8 @@
             "chromatic:18"
           ],
           "samples": [
-            "#35705D",
-            "#3F936E"
+            "#3F936E",
+            "#35705D"
           ]
         },
         {
@@ -2105,8 +2122,8 @@
             "chromatic:3"
           ],
           "samples": [
-            "#AC4C6E",
-            "#BE525F"
+            "#BE525F",
+            "#AC4C6E"
           ]
         },
         {
@@ -2356,8 +2373,8 @@
           ],
           "samples": [
             "#BBB0AA",
-            "#5B504A",
-            "#835E58"
+            "#835E58",
+            "#5B504A"
           ]
         },
         {
@@ -2368,8 +2385,8 @@
             "chromatic:12"
           ],
           "samples": [
-            "#2A3B4D",
-            "#2F4362"
+            "#2F4362",
+            "#2A3B4D"
           ]
         },
         {
@@ -2380,8 +2397,8 @@
             "chromatic:2"
           ],
           "samples": [
-            "#A07C7B",
-            "#BF878E"
+            "#BF878E",
+            "#A07C7B"
           ]
         },
         {
@@ -2404,8 +2421,8 @@
             "chromatic:8"
           ],
           "samples": [
-            "#9A85AB",
-            "#A398BA"
+            "#A398BA",
+            "#9A85AB"
           ]
         },
         {
@@ -2417,9 +2434,9 @@
             "chromatic:11"
           ],
           "samples": [
-            "#556892",
+            "#67849D",
             "#5174A0",
-            "#67849D"
+            "#556892"
           ]
         },
         {
@@ -2431,9 +2448,9 @@
             "chromatic:16"
           ],
           "samples": [
-            "#396766",
             "#739988",
-            "#477F67"
+            "#477F67",
+            "#396766"
           ]
         },
         {
@@ -2696,10 +2713,10 @@
             "chromatic:3"
           ],
           "samples": [
-            "#645341",
-            "#50453D",
             "#79543F",
-            "#5B4130"
+            "#645341",
+            "#5B4130",
+            "#50453D"
           ]
         },
         {
@@ -2771,9 +2788,9 @@
             "chromatic:18"
           ],
           "samples": [
-            "#4D7B7B",
+            "#9DC0B8",
             "#57828D",
-            "#9DC0B8"
+            "#4D7B7B"
           ]
         },
         {
@@ -2785,8 +2802,8 @@
             "chromatic:20"
           ],
           "samples": [
-            "#B48388",
             "#C5857F",
+            "#B48388",
             "#91564F"
           ]
         },
@@ -2798,8 +2815,8 @@
             "chromatic:7"
           ],
           "samples": [
-            "#D19380",
-            "#E0B491"
+            "#E0B491",
+            "#D19380"
           ]
         },
         {
@@ -3037,8 +3054,8 @@
             "chromatic:19"
           ],
           "samples": [
-            "#C4945F",
-            "#D7BA98"
+            "#D7BA98",
+            "#C4945F"
           ]
         },
         {
@@ -3064,8 +3081,8 @@
             "chromatic:6"
           ],
           "samples": [
-            "#A54A24",
             "#B95B3D",
+            "#A54A24",
             "#9C4535"
           ]
         },
@@ -3079,8 +3096,8 @@
           ],
           "samples": [
             "#A29A67",
-            "#70782C",
-            "#6E8446"
+            "#6E8446",
+            "#70782C"
           ]
         },
         {
@@ -3101,8 +3118,8 @@
             "chromatic:18"
           ],
           "samples": [
-            "#157171",
-            "#228A8F"
+            "#228A8F",
+            "#157171"
           ]
         },
         {
@@ -3113,8 +3130,8 @@
             "chromatic:8"
           ],
           "samples": [
-            "#CB4930",
-            "#DD8364"
+            "#DD8364",
+            "#CB4930"
           ]
         },
         {
@@ -3125,8 +3142,8 @@
             "chromatic:10"
           ],
           "samples": [
-            "#CA6719",
-            "#DB7D24"
+            "#DB7D24",
+            "#CA6719"
           ]
         },
         {
@@ -3397,10 +3414,10 @@
           ],
           "samples": [
             "#543A36",
+            "#54301F",
             "#37322E",
-            "#221812",
             "#412714",
-            "#54301F"
+            "#221812"
           ]
         },
         {
@@ -3459,8 +3476,8 @@
             "chromatic:17"
           ],
           "samples": [
-            "#055959",
-            "#117780"
+            "#117780",
+            "#055959"
           ]
         },
         {
@@ -3492,9 +3509,9 @@
             "chromatic:6"
           ],
           "samples": [
-            "#9D3723",
+            "#BF4213",
             "#C43922",
-            "#BF4213"
+            "#9D3723"
           ]
         },
         {
@@ -3506,9 +3523,9 @@
             "chromatic:9"
           ],
           "samples": [
-            "#A84811",
+            "#D37302",
             "#BB5C0C",
-            "#D37302"
+            "#A84811"
           ]
         },
         {
@@ -3519,8 +3536,8 @@
             "chromatic:11"
           ],
           "samples": [
-            "#956725",
-            "#BD9121"
+            "#BD9121",
+            "#956725"
           ]
         }
       ],
@@ -3810,8 +3827,8 @@
             "chromatic:1"
           ],
           "samples": [
-            "#5A1627",
-            "#78172F"
+            "#78172F",
+            "#5A1627"
           ]
         },
         {
@@ -3822,8 +3839,8 @@
             "chromatic:8"
           ],
           "samples": [
-            "#43184C",
-            "#5E218F"
+            "#5E218F",
+            "#43184C"
           ]
         },
         {
@@ -3873,9 +3890,9 @@
             "chromatic:6"
           ],
           "samples": [
-            "#991451",
             "#E2348D",
-            "#9F0F80"
+            "#9F0F80",
+            "#991451"
           ]
         },
         {
@@ -3887,20 +3904,28 @@
             "chromatic:13"
           ],
           "samples": [
+            "#3280DD",
             "#1949C5",
-            "#01489F",
-            "#3280DD"
+            "#01489F"
           ]
         },
         {
           "role": "accent",
-          "name": "Бирюзовый и изумрудный",
+          "name": "Бирюзовый",
           "members": [
-            "chromatic:14",
+            "chromatic:14"
+          ],
+          "samples": [
+            "#0698A4"
+          ]
+        },
+        {
+          "role": "accent",
+          "name": "Изумрудный",
+          "members": [
             "chromatic:16"
           ],
           "samples": [
-            "#0698A4",
             "#0A7D51"
           ]
         }
@@ -4181,10 +4206,10 @@
             "chromatic:19"
           ],
           "samples": [
-            "#174BD7",
+            "#5283E0",
             "#156CDD",
-            "#353FC1",
-            "#5283E0"
+            "#174BD7",
+            "#353FC1"
           ]
         },
         {
@@ -4217,8 +4242,8 @@
             "chromatic:4"
           ],
           "samples": [
-            "#C42673",
-            "#E42FA9"
+            "#E42FA9",
+            "#C42673"
           ]
         },
         {
@@ -4241,19 +4266,27 @@
             "chromatic:7"
           ],
           "samples": [
-            "#662081",
-            "#661E9D"
+            "#661E9D",
+            "#662081"
           ]
         },
         {
           "role": "accent",
-          "name": "Ледяные оттенки",
+          "name": "Ледяной голубой",
           "members": [
-            "chromatic:16",
+            "chromatic:16"
+          ],
+          "samples": [
+            "#C9EAFF"
+          ]
+        },
+        {
+          "role": "accent",
+          "name": "Ледяной розовый",
+          "members": [
             "chromatic:17"
           ],
           "samples": [
-            "#C9EAFF",
             "#FED9E6"
           ]
         },
@@ -4543,9 +4576,9 @@
             "chromatic:12"
           ],
           "samples": [
+            "#1D84F5",
             "#204EE3",
-            "#024DD6",
-            "#1D84F5"
+            "#024DD6"
           ]
         },
         {
@@ -4557,8 +4590,8 @@
             "chromatic:17"
           ],
           "samples": [
-            "#02985F",
             "#05B047",
+            "#02985F",
             "#0E6549"
           ]
         },
@@ -4570,8 +4603,8 @@
             "chromatic:14"
           ],
           "samples": [
-            "#19ADE2",
-            "#1FBFBF"
+            "#1FBFBF",
+            "#19ADE2"
           ]
         },
         {
@@ -4582,8 +4615,8 @@
             "chromatic:4"
           ],
           "samples": [
-            "#C91A6D",
-            "#F43096"
+            "#F43096",
+            "#C91A6D"
           ]
         },
         {
@@ -4607,9 +4640,9 @@
             "chromatic:9"
           ],
           "samples": [
+            "#7361E4",
             "#9222CC",
-            "#6B22B5",
-            "#7361E4"
+            "#6B22B5"
           ]
         },
         {
@@ -4673,20 +4706,20 @@
       {
         "palette": "Светлое лето",
         "positions": 29,
-        "families": 12,
+        "families": 13,
         "roles": {
           "neutral": 4,
-          "base": 5,
+          "base": 6,
           "accent": 3
         }
       },
       {
         "palette": "Холодное лето",
         "positions": 29,
-        "families": 12,
+        "families": 13,
         "roles": {
           "neutral": 4,
-          "base": 5,
+          "base": 6,
           "accent": 3
         }
       },
@@ -4733,21 +4766,21 @@
       {
         "palette": "Глубокая зима",
         "positions": 30,
-        "families": 13,
+        "families": 14,
         "roles": {
           "neutral": 5,
           "base": 4,
-          "accent": 4
+          "accent": 5
         }
       },
       {
         "palette": "Холодная зима",
         "positions": 28,
-        "families": 13,
+        "families": 14,
         "roles": {
           "neutral": 4,
           "base": 4,
-          "accent": 5
+          "accent": 6
         }
       },
       {
@@ -4762,6 +4795,44 @@
       }
     ],
     "standardPositions": 326,
-    "standardFamilies": 147
-  }
+    "standardFamilies": 151
+  },
+  "stage2Review": [
+    {
+      "palette": "Холодное лето",
+      "old": "Голубой и синий",
+      "new": [
+        "Светлый голубой",
+        "Синий и барвинок"
+      ],
+      "reason": "Distinct hue or lightness groups; avoid collapsing visually distinct chromatic families."
+    },
+    {
+      "palette": "Светлое лето",
+      "old": "Голубой и синий",
+      "new": [
+        "Голубой",
+        "Васильковый и синий"
+      ],
+      "reason": "Distinct hue or lightness groups; avoid collapsing visually distinct chromatic families."
+    },
+    {
+      "palette": "Холодная зима",
+      "old": "Ледяные оттенки",
+      "new": [
+        "Ледяной голубой",
+        "Ледяной розовый"
+      ],
+      "reason": "Distinct hue or lightness groups; avoid collapsing visually distinct chromatic families."
+    },
+    {
+      "palette": "Глубокая зима",
+      "old": "Бирюзовый и изумрудный",
+      "new": [
+        "Бирюзовый",
+        "Изумрудный"
+      ],
+      "reason": "Distinct hue or lightness groups; avoid collapsing visually distinct chromatic families."
+    }
+  ]
 }
