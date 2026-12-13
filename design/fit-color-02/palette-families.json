@@ -16,7 +16,7 @@
     "roles": "Editorial wardrobe roles, not scientific classifications. Existing personal roles preserved except exact white duplicate displayed in base.",
     "color": "No generated or modified HEX. Families are named collections of discrete samples, not continuous ranges.",
     "pastel": "Keep existing textual note; do not invent HEX.",
-    "displayOrder": "Standard family samples ordered by decreasing OKLab lightness; personal sample order unchanged. Groups displayed base, accent, neutral, less_preferred for personal; neutral, base, accent for standard as declared."
+    "displayOrder": "All palettes base, accent, neutral, less_preferred; order within family unchanged from stage 2. Standard roles are editorial, not prescriptions."
   },
   "palettes": {
     "Глубокая зима · персональная": {
@@ -626,56 +626,6 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Кремовый",
-          "members": [
-            "neutral:0",
-            "neutral:1"
-          ],
-          "samples": [
-            "#F8F4E3",
-            "#F4EBD1"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёплый серый",
-          "members": [
-            "neutral:2",
-            "neutral:3",
-            "neutral:4"
-          ],
-          "samples": [
-            "#C2BDB5",
-            "#ADA393",
-            "#8C857D"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Верблюжий",
-          "members": [
-            "chromatic:9",
-            "chromatic:10"
-          ],
-          "samples": [
-            "#D5B087",
-            "#C69B6D"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Кофейный",
-          "members": [
-            "chromatic:20",
-            "chromatic:21"
-          ],
-          "samples": [
-            "#AB907D",
-            "#9A7352"
-          ]
-        },
-        {
           "role": "base",
           "name": "Персиковый",
           "members": [
@@ -751,7 +701,7 @@
         },
         {
           "role": "accent",
-          "name": "Мята и аква",
+          "name": "Мятно-бирюзовый",
           "members": [
             "chromatic:13",
             "chromatic:14",
@@ -773,6 +723,56 @@
           "samples": [
             "#A0ADEB",
             "#B19FDD"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Кремовый",
+          "members": [
+            "neutral:0",
+            "neutral:1"
+          ],
+          "samples": [
+            "#F8F4E3",
+            "#F4EBD1"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый серый",
+          "members": [
+            "neutral:2",
+            "neutral:3",
+            "neutral:4"
+          ],
+          "samples": [
+            "#C2BDB5",
+            "#ADA393",
+            "#8C857D"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Верблюжий",
+          "members": [
+            "chromatic:9",
+            "chromatic:10"
+          ],
+          "samples": [
+            "#D5B087",
+            "#C69B6D"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Кофейный",
+          "members": [
+            "chromatic:20",
+            "chromatic:21"
+          ],
+          "samples": [
+            "#AB907D",
+            "#9A7352"
           ]
         }
       ],
@@ -951,54 +951,8 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Сливочный и бежевый",
-          "members": [
-            "neutral:0",
-            "neutral:1"
-          ],
-          "samples": [
-            "#F7F2DF",
-            "#E5D5BF"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёплый серый",
-          "members": [
-            "neutral:2",
-            "neutral:3"
-          ],
-          "samples": [
-            "#BDB6AE",
-            "#877F76"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Верблюжий и карамельный",
-          "members": [
-            "chromatic:9",
-            "chromatic:10"
-          ],
-          "samples": [
-            "#C4945F",
-            "#A46C36"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Ореховый",
-          "members": [
-            "chromatic:19"
-          ],
-          "samples": [
-            "#865E44"
-          ]
-        },
-        {
           "role": "base",
-          "name": "Персиковый и лососевый",
+          "name": "Персиково-лососевый",
           "members": [
             "chromatic:2",
             "chromatic:4"
@@ -1100,6 +1054,52 @@
           "samples": [
             "#818ADB",
             "#8C74CC"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Сливочно-бежевый",
+          "members": [
+            "neutral:0",
+            "neutral:1"
+          ],
+          "samples": [
+            "#F7F2DF",
+            "#E5D5BF"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый серый",
+          "members": [
+            "neutral:2",
+            "neutral:3"
+          ],
+          "samples": [
+            "#BDB6AE",
+            "#877F76"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Карамельный",
+          "members": [
+            "chromatic:9",
+            "chromatic:10"
+          ],
+          "samples": [
+            "#C4945F",
+            "#A46C36"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Ореховый",
+          "members": [
+            "chromatic:19"
+          ],
+          "samples": [
+            "#865E44"
           ]
         }
       ],
@@ -1271,42 +1271,8 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Тёплый белый",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#FAF7EC"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Серый",
-          "members": [
-            "neutral:1",
-            "neutral:2",
-            "neutral:3"
-          ],
-          "samples": [
-            "#C7C4BE",
-            "#857F79",
-            "#413C38"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмно-синий",
-          "members": [
-            "chromatic:18"
-          ],
-          "samples": [
-            "#162F72"
-          ]
-        },
-        {
           "role": "base",
-          "name": "Красный и коралловый",
+          "name": "Кораллово-красный",
           "members": [
             "chromatic:0",
             "chromatic:1"
@@ -1402,6 +1368,40 @@
           "samples": [
             "#7575E9",
             "#894ED6"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый белый",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#FAF7EC"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Серый",
+          "members": [
+            "neutral:1",
+            "neutral:2",
+            "neutral:3"
+          ],
+          "samples": [
+            "#C7C4BE",
+            "#857F79",
+            "#413C38"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмно-синий",
+          "members": [
+            "chromatic:18"
+          ],
+          "samples": [
+            "#162F72"
           ]
         }
       ],
@@ -1615,56 +1615,6 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Мягкий белый",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#EFF2F6"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Холодный серый",
-          "members": [
-            "neutral:1",
-            "neutral:3",
-            "neutral:4",
-            "neutral:5"
-          ],
-          "samples": [
-            "#CACED3",
-            "#A0A5AC",
-            "#7D8086",
-            "#708090"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Серо-бежевый и мокко",
-          "members": [
-            "neutral:2",
-            "neutral:6",
-            "neutral:7"
-          ],
-          "samples": [
-            "#CABFB9",
-            "#847977",
-            "#665659"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Приглушённый тёмно-синий",
-          "members": [
-            "chromatic:20"
-          ],
-          "samples": [
-            "#4E677B"
-          ]
-        },
-        {
           "role": "base",
           "name": "Розовый",
           "members": [
@@ -1680,7 +1630,7 @@
         },
         {
           "role": "base",
-          "name": "Лиловый и сливовый",
+          "name": "Лилово-сливовый",
           "members": [
             "chromatic:5",
             "chromatic:6",
@@ -1732,7 +1682,7 @@
         },
         {
           "role": "base",
-          "name": "Мятный и нефритовый",
+          "name": "Мятно-зелёный",
           "members": [
             "chromatic:17",
             "chromatic:18"
@@ -1774,6 +1724,56 @@
           ],
           "samples": [
             "#EFECAD"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Мягкий белый",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#EFF2F6"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Холодный серый",
+          "members": [
+            "neutral:1",
+            "neutral:3",
+            "neutral:4",
+            "neutral:5"
+          ],
+          "samples": [
+            "#CACED3",
+            "#A0A5AC",
+            "#7D8086",
+            "#708090"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Серо-коричневый",
+          "members": [
+            "neutral:2",
+            "neutral:6",
+            "neutral:7"
+          ],
+          "samples": [
+            "#CABFB9",
+            "#847977",
+            "#665659"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Дымчато-синий",
+          "members": [
+            "chromatic:20"
+          ],
+          "samples": [
+            "#4E677B"
           ]
         }
       ],
@@ -1987,60 +1987,6 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Мягкий белый",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#EBEFF4"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Холодный серый",
-          "members": [
-            "neutral:1",
-            "neutral:3",
-            "neutral:6",
-            "neutral:7"
-          ],
-          "samples": [
-            "#B7BFC7",
-            "#81878D",
-            "#484D55",
-            "#323943"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Пепельно-коричневый",
-          "members": [
-            "neutral:2",
-            "neutral:4",
-            "neutral:5",
-            "chromatic:4"
-          ],
-          "samples": [
-            "#C6B7B4",
-            "#7E5855",
-            "#605752",
-            "#654C52"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмно-синий",
-          "members": [
-            "chromatic:14",
-            "chromatic:20"
-          ],
-          "samples": [
-            "#233964",
-            "#113B53"
-          ]
-        },
-        {
           "role": "base",
           "name": "Розовый",
           "members": [
@@ -2054,7 +2000,7 @@
         },
         {
           "role": "base",
-          "name": "Лиловый и сливовый",
+          "name": "Лилово-сливовый",
           "members": [
             "chromatic:5",
             "chromatic:6"
@@ -2128,7 +2074,7 @@
         },
         {
           "role": "accent",
-          "name": "Аква и бирюза",
+          "name": "Бирюзовый",
           "members": [
             "chromatic:15",
             "chromatic:16"
@@ -2146,6 +2092,60 @@
           ],
           "samples": [
             "#E2E2AC"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Мягкий белый",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#EBEFF4"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Холодный серый",
+          "members": [
+            "neutral:1",
+            "neutral:3",
+            "neutral:6",
+            "neutral:7"
+          ],
+          "samples": [
+            "#B7BFC7",
+            "#81878D",
+            "#484D55",
+            "#323943"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Пепельно-коричневый",
+          "members": [
+            "neutral:2",
+            "neutral:4",
+            "neutral:5",
+            "chromatic:4"
+          ],
+          "samples": [
+            "#C6B7B4",
+            "#7E5855",
+            "#605752",
+            "#654C52"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмно-синий",
+          "members": [
+            "chromatic:14",
+            "chromatic:20"
+          ],
+          "samples": [
+            "#233964",
+            "#113B53"
           ]
         }
       ],
@@ -2338,58 +2338,6 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Мягкий белый",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#E4E8ED"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Серый",
-          "members": [
-            "neutral:1",
-            "neutral:3",
-            "neutral:5",
-            "neutral:6"
-          ],
-          "samples": [
-            "#BABEC4",
-            "#7B8187",
-            "#424850",
-            "#3E3E3E"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тауп и какао",
-          "members": [
-            "neutral:2",
-            "neutral:4",
-            "chromatic:0"
-          ],
-          "samples": [
-            "#BBB0AA",
-            "#835E58",
-            "#5B504A"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмно-синий",
-          "members": [
-            "neutral:7",
-            "chromatic:12"
-          ],
-          "samples": [
-            "#2F4362",
-            "#2A3B4D"
-          ]
-        },
-        {
           "role": "base",
           "name": "Пыльный розовый",
           "members": [
@@ -2483,6 +2431,58 @@
           ],
           "samples": [
             "#DDDAAD"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Мягкий белый",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#E4E8ED"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Серый",
+          "members": [
+            "neutral:1",
+            "neutral:3",
+            "neutral:5",
+            "neutral:6"
+          ],
+          "samples": [
+            "#BABEC4",
+            "#7B8187",
+            "#424850",
+            "#3E3E3E"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Серо-коричневый",
+          "members": [
+            "neutral:2",
+            "neutral:4",
+            "chromatic:0"
+          ],
+          "samples": [
+            "#BBB0AA",
+            "#835E58",
+            "#5B504A"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмно-синий",
+          "members": [
+            "neutral:7",
+            "chromatic:12"
+          ],
+          "samples": [
+            "#2F4362",
+            "#2A3B4D"
           ]
         }
       ],
@@ -2682,68 +2682,8 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Устричный",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#ECE4D2"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тауп и грибной",
-          "members": [
-            "neutral:1",
-            "neutral:2"
-          ],
-          "samples": [
-            "#A99C8E",
-            "#7A6F66"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмный коричневый",
-          "members": [
-            "neutral:3",
-            "neutral:4",
-            "chromatic:2",
-            "chromatic:3"
-          ],
-          "samples": [
-            "#79543F",
-            "#645341",
-            "#5B4130",
-            "#50453D"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Верблюжий и карамельный",
-          "members": [
-            "chromatic:0",
-            "chromatic:1"
-          ],
-          "samples": [
-            "#BB976E",
-            "#AF8158"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмно-синий",
-          "members": [
-            "chromatic:21"
-          ],
-          "samples": [
-            "#36465F"
-          ]
-        },
-        {
           "role": "base",
-          "name": "Терракотовый и коричный",
+          "name": "Терракотовый",
           "members": [
             "chromatic:5",
             "chromatic:6"
@@ -2769,7 +2709,7 @@
         },
         {
           "role": "base",
-          "name": "Шалфей и нефрит",
+          "name": "Шалфейно-зелёный",
           "members": [
             "chromatic:13",
             "chromatic:14"
@@ -2809,7 +2749,7 @@
         },
         {
           "role": "accent",
-          "name": "Лососевый и абрикосовый",
+          "name": "Абрикосово-лососевый",
           "members": [
             "chromatic:4",
             "chromatic:7"
@@ -2821,7 +2761,7 @@
         },
         {
           "role": "accent",
-          "name": "Медовый и горчичный",
+          "name": "Медово-горчичный",
           "members": [
             "chromatic:8",
             "chromatic:9"
@@ -2829,6 +2769,66 @@
           "samples": [
             "#CEAC6D",
             "#B49C5A"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Устричный",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#ECE4D2"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Серо-бежевый",
+          "members": [
+            "neutral:1",
+            "neutral:2"
+          ],
+          "samples": [
+            "#A99C8E",
+            "#7A6F66"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмный коричневый",
+          "members": [
+            "neutral:3",
+            "neutral:4",
+            "chromatic:2",
+            "chromatic:3"
+          ],
+          "samples": [
+            "#79543F",
+            "#645341",
+            "#5B4130",
+            "#50453D"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Карамельный",
+          "members": [
+            "chromatic:0",
+            "chromatic:1"
+          ],
+          "samples": [
+            "#BB976E",
+            "#AF8158"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмно-синий",
+          "members": [
+            "chromatic:21"
+          ],
+          "samples": [
+            "#36465F"
           ]
         }
       ],
@@ -3021,60 +3021,8 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Сливочный",
-          "members": [
-            "neutral:0",
-            "neutral:1"
-          ],
-          "samples": [
-            "#F8F2DC",
-            "#F2E7CE"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёплый серо-коричневый",
-          "members": [
-            "neutral:2",
-            "neutral:3",
-            "neutral:4"
-          ],
-          "samples": [
-            "#968E83",
-            "#50453D",
-            "#46483D"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Бежевый и верблюжий",
-          "members": [
-            "chromatic:0",
-            "chromatic:19"
-          ],
-          "samples": [
-            "#D7BA98",
-            "#C4945F"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Карамельный и каштановый",
-          "members": [
-            "chromatic:1",
-            "chromatic:2",
-            "chromatic:3"
-          ],
-          "samples": [
-            "#B6753B",
-            "#7A462E",
-            "#573B28"
-          ]
-        },
-        {
           "role": "base",
-          "name": "Терракотовый и кирпичный",
+          "name": "Терракотовый",
           "members": [
             "chromatic:4",
             "chromatic:5",
@@ -3112,7 +3060,7 @@
         },
         {
           "role": "base",
-          "name": "Бирюзовый и павлиний",
+          "name": "Бирюзовый",
           "members": [
             "chromatic:17",
             "chromatic:18"
@@ -3166,6 +3114,58 @@
           ],
           "samples": [
             "#753334"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Сливочный",
+          "members": [
+            "neutral:0",
+            "neutral:1"
+          ],
+          "samples": [
+            "#F8F2DC",
+            "#F2E7CE"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Серо-коричневый",
+          "members": [
+            "neutral:2",
+            "neutral:3",
+            "neutral:4"
+          ],
+          "samples": [
+            "#968E83",
+            "#50453D",
+            "#46483D"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый бежевый",
+          "members": [
+            "chromatic:0",
+            "chromatic:19"
+          ],
+          "samples": [
+            "#D7BA98",
+            "#C4945F"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый коричневый",
+          "members": [
+            "chromatic:1",
+            "chromatic:2",
+            "chromatic:3"
+          ],
+          "samples": [
+            "#B6753B",
+            "#7A462E",
+            "#573B28"
           ]
         }
       ],
@@ -3379,60 +3379,6 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Кремовый и миндальный",
-          "members": [
-            "neutral:0",
-            "neutral:1"
-          ],
-          "samples": [
-            "#F3EBD5",
-            "#D7CEBD"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёплый тауп и серый",
-          "members": [
-            "neutral:2",
-            "neutral:3"
-          ],
-          "samples": [
-            "#CEBBAA",
-            "#5B544C"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмный коричневый",
-          "members": [
-            "neutral:4",
-            "neutral:5",
-            "neutral:6",
-            "chromatic:0",
-            "chromatic:1"
-          ],
-          "samples": [
-            "#543A36",
-            "#54301F",
-            "#37322E",
-            "#412714",
-            "#221812"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Верблюжий и ореховый",
-          "members": [
-            "chromatic:20",
-            "chromatic:21"
-          ],
-          "samples": [
-            "#C39A6C",
-            "#84563C"
-          ]
-        },
-        {
           "role": "base",
           "name": "Красное дерево и винный",
           "members": [
@@ -3502,7 +3448,7 @@
         },
         {
           "role": "accent",
-          "name": "Кирпичный и томатный",
+          "name": "Кирпично-красный",
           "members": [
             "chromatic:4",
             "chromatic:5",
@@ -3516,7 +3462,7 @@
         },
         {
           "role": "accent",
-          "name": "Ржавый и оранжевый",
+          "name": "Тёмно-оранжевый",
           "members": [
             "chromatic:7",
             "chromatic:8",
@@ -3538,6 +3484,60 @@
           "samples": [
             "#BD9121",
             "#956725"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Кремово-бежевый",
+          "members": [
+            "neutral:0",
+            "neutral:1"
+          ],
+          "samples": [
+            "#F3EBD5",
+            "#D7CEBD"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый серый",
+          "members": [
+            "neutral:2",
+            "neutral:3"
+          ],
+          "samples": [
+            "#CEBBAA",
+            "#5B544C"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмный коричневый",
+          "members": [
+            "neutral:4",
+            "neutral:5",
+            "neutral:6",
+            "chromatic:0",
+            "chromatic:1"
+          ],
+          "samples": [
+            "#543A36",
+            "#54301F",
+            "#37322E",
+            "#412714",
+            "#221812"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёплый коричневый",
+          "members": [
+            "chromatic:20",
+            "chromatic:21"
+          ],
+          "samples": [
+            "#C39A6C",
+            "#84563C"
           ]
         }
       ],
@@ -3758,70 +3758,8 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Чистый белый",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#FFFFFF"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Холодный серый",
-          "members": [
-            "neutral:1",
-            "neutral:2",
-            "neutral:3"
-          ],
-          "samples": [
-            "#C1C1C1",
-            "#7E8084",
-            "#53555A"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмный коричневый",
-          "members": [
-            "neutral:4",
-            "neutral:7"
-          ],
-          "samples": [
-            "#594B3F",
-            "#2D251E"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Чёрный и угольный",
-          "members": [
-            "neutral:5",
-            "neutral:6",
-            "neutral:9",
-            "neutral:10"
-          ],
-          "samples": [
-            "#313336",
-            "#2E2E2E",
-            "#1F1F1F",
-            "#000000"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Очень тёмный зелёный",
-          "members": [
-            "neutral:8"
-          ],
-          "samples": [
-            "#132A24"
-          ]
-        },
-        {
           "role": "base",
-          "name": "Вишнёвый и бордовый",
+          "name": "Бордовый",
           "members": [
             "chromatic:0",
             "chromatic:1"
@@ -3833,7 +3771,7 @@
         },
         {
           "role": "base",
-          "name": "Сливовый и фиолетовый",
+          "name": "Сливово-фиолетовый",
           "members": [
             "chromatic:7",
             "chromatic:8"
@@ -3857,7 +3795,7 @@
         },
         {
           "role": "base",
-          "name": "Глубокая бирюза и зелёный",
+          "name": "Тёмный сине-зелёный",
           "members": [
             "chromatic:15",
             "chromatic:17",
@@ -3927,6 +3865,68 @@
           ],
           "samples": [
             "#0A7D51"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Чистый белый",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#FFFFFF"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Холодный серый",
+          "members": [
+            "neutral:1",
+            "neutral:2",
+            "neutral:3"
+          ],
+          "samples": [
+            "#C1C1C1",
+            "#7E8084",
+            "#53555A"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмный коричневый",
+          "members": [
+            "neutral:4",
+            "neutral:7"
+          ],
+          "samples": [
+            "#594B3F",
+            "#2D251E"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Чёрный и графит",
+          "members": [
+            "neutral:5",
+            "neutral:6",
+            "neutral:9",
+            "neutral:10"
+          ],
+          "samples": [
+            "#313336",
+            "#2E2E2E",
+            "#1F1F1F",
+            "#000000"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Очень тёмный зелёный",
+          "members": [
+            "neutral:8"
+          ],
+          "samples": [
+            "#132A24"
           ]
         }
       ],
@@ -4133,56 +4133,6 @@
       },
       "families": [
         {
-          "role": "neutral",
-          "name": "Чистый белый",
-          "members": [
-            "neutral:0"
-          ],
-          "samples": [
-            "#FFFFFF"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Холодный серый",
-          "members": [
-            "neutral:1",
-            "neutral:2",
-            "neutral:3"
-          ],
-          "samples": [
-            "#DCDCDC",
-            "#7D8085",
-            "#494949"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Чёрный и угольный",
-          "members": [
-            "neutral:4",
-            "neutral:5",
-            "neutral:6",
-            "neutral:7"
-          ],
-          "samples": [
-            "#33353A",
-            "#2E2E2E",
-            "#1F1F1F",
-            "#000000"
-          ]
-        },
-        {
-          "role": "neutral",
-          "name": "Тёмно-синий",
-          "members": [
-            "chromatic:10"
-          ],
-          "samples": [
-            "#061C6C"
-          ]
-        },
-        {
           "role": "base",
           "name": "Холодный красный и бордовый",
           "members": [
@@ -4226,7 +4176,7 @@
         },
         {
           "role": "base",
-          "name": "Павлиний",
+          "name": "Сине-бирюзовый",
           "members": [
             "chromatic:11"
           ],
@@ -4236,7 +4186,7 @@
         },
         {
           "role": "accent",
-          "name": "Малиновый и розовый",
+          "name": "Малиново-розовый",
           "members": [
             "chromatic:3",
             "chromatic:4"
@@ -4248,7 +4198,7 @@
         },
         {
           "role": "accent",
-          "name": "Фуксия и маджента",
+          "name": "Фуксия",
           "members": [
             "chromatic:5",
             "chromatic:18"
@@ -4298,6 +4248,56 @@
           ],
           "samples": [
             "#F0EC52"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Чистый белый",
+          "members": [
+            "neutral:0"
+          ],
+          "samples": [
+            "#FFFFFF"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Холодный серый",
+          "members": [
+            "neutral:1",
+            "neutral:2",
+            "neutral:3"
+          ],
+          "samples": [
+            "#DCDCDC",
+            "#7D8085",
+            "#494949"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Чёрный и графит",
+          "members": [
+            "neutral:4",
+            "neutral:5",
+            "neutral:6",
+            "neutral:7"
+          ],
+          "samples": [
+            "#33353A",
+            "#2E2E2E",
+            "#1F1F1F",
+            "#000000"
+          ]
+        },
+        {
+          "role": "neutral",
+          "name": "Тёмно-синий",
+          "members": [
+            "chromatic:10"
+          ],
+          "samples": [
+            "#061C6C"
           ]
         }
       ],
@@ -4504,6 +4504,108 @@
       },
       "families": [
         {
+          "role": "base",
+          "name": "Холодный красный",
+          "members": [
+            "chromatic:0",
+            "chromatic:1",
+            "chromatic:2"
+          ],
+          "samples": [
+            "#EE1118",
+            "#D70E3A",
+            "#C80543"
+          ]
+        },
+        {
+          "role": "base",
+          "name": "Насыщенный синий",
+          "members": [
+            "chromatic:10",
+            "chromatic:11",
+            "chromatic:12"
+          ],
+          "samples": [
+            "#1D84F5",
+            "#204EE3",
+            "#024DD6"
+          ]
+        },
+        {
+          "role": "base",
+          "name": "Изумрудно-зелёный",
+          "members": [
+            "chromatic:15",
+            "chromatic:16",
+            "chromatic:17"
+          ],
+          "samples": [
+            "#05B047",
+            "#02985F",
+            "#0E6549"
+          ]
+        },
+        {
+          "role": "base",
+          "name": "Бирюзовый",
+          "members": [
+            "chromatic:13",
+            "chromatic:14"
+          ],
+          "samples": [
+            "#1FBFBF",
+            "#19ADE2"
+          ]
+        },
+        {
+          "role": "accent",
+          "name": "Малиново-розовый",
+          "members": [
+            "chromatic:3",
+            "chromatic:4"
+          ],
+          "samples": [
+            "#F43096",
+            "#C91A6D"
+          ]
+        },
+        {
+          "role": "accent",
+          "name": "Фуксия",
+          "members": [
+            "chromatic:5",
+            "chromatic:6"
+          ],
+          "samples": [
+            "#E118B6",
+            "#D00ACA"
+          ]
+        },
+        {
+          "role": "accent",
+          "name": "Фиолетовый",
+          "members": [
+            "chromatic:7",
+            "chromatic:8",
+            "chromatic:9"
+          ],
+          "samples": [
+            "#7361E4",
+            "#9222CC",
+            "#6B22B5"
+          ]
+        },
+        {
+          "role": "accent",
+          "name": "Лимонный",
+          "members": [
+            "chromatic:18"
+          ],
+          "samples": [
+            "#F4F046"
+          ]
+        },
+        {
           "role": "neutral",
           "name": "Чистый белый",
           "members": [
@@ -4551,108 +4653,6 @@
           "samples": [
             "#2B3043",
             "#0C246D"
-          ]
-        },
-        {
-          "role": "base",
-          "name": "Холодный красный",
-          "members": [
-            "chromatic:0",
-            "chromatic:1",
-            "chromatic:2"
-          ],
-          "samples": [
-            "#EE1118",
-            "#D70E3A",
-            "#C80543"
-          ]
-        },
-        {
-          "role": "base",
-          "name": "Насыщенный синий",
-          "members": [
-            "chromatic:10",
-            "chromatic:11",
-            "chromatic:12"
-          ],
-          "samples": [
-            "#1D84F5",
-            "#204EE3",
-            "#024DD6"
-          ]
-        },
-        {
-          "role": "base",
-          "name": "Изумрудный и зелёный",
-          "members": [
-            "chromatic:15",
-            "chromatic:16",
-            "chromatic:17"
-          ],
-          "samples": [
-            "#05B047",
-            "#02985F",
-            "#0E6549"
-          ]
-        },
-        {
-          "role": "base",
-          "name": "Бирюзовый",
-          "members": [
-            "chromatic:13",
-            "chromatic:14"
-          ],
-          "samples": [
-            "#1FBFBF",
-            "#19ADE2"
-          ]
-        },
-        {
-          "role": "accent",
-          "name": "Малиновый и розовый",
-          "members": [
-            "chromatic:3",
-            "chromatic:4"
-          ],
-          "samples": [
-            "#F43096",
-            "#C91A6D"
-          ]
-        },
-        {
-          "role": "accent",
-          "name": "Фуксия и маджента",
-          "members": [
-            "chromatic:5",
-            "chromatic:6"
-          ],
-          "samples": [
-            "#E118B6",
-            "#D00ACA"
-          ]
-        },
-        {
-          "role": "accent",
-          "name": "Фиолетовый",
-          "members": [
-            "chromatic:7",
-            "chromatic:8",
-            "chromatic:9"
-          ],
-          "samples": [
-            "#7361E4",
-            "#9222CC",
-            "#6B22B5"
-          ]
-        },
-        {
-          "role": "accent",
-          "name": "Лимонный",
-          "members": [
-            "chromatic:18"
-          ],
-          "samples": [
-            "#F4F046"
           ]
         }
       ],
@@ -4834,5 +4834,208 @@
       ],
       "reason": "Distinct hue or lightness groups; avoid collapsing visually distinct chromatic families."
     }
-  ]
+  ],
+  "r1Review": {
+    "reviewed": 172,
+    "renamed": [
+      {
+        "palette": "Светлая весна",
+        "from": "Мята и аква",
+        "to": "Мятно-бирюзовый"
+      },
+      {
+        "palette": "Тёплая весна",
+        "from": "Сливочный и бежевый",
+        "to": "Сливочно-бежевый"
+      },
+      {
+        "palette": "Тёплая весна",
+        "from": "Верблюжий и карамельный",
+        "to": "Карамельный"
+      },
+      {
+        "palette": "Тёплая весна",
+        "from": "Персиковый и лососевый",
+        "to": "Персиково-лососевый"
+      },
+      {
+        "palette": "Яркая весна",
+        "from": "Красный и коралловый",
+        "to": "Кораллово-красный"
+      },
+      {
+        "palette": "Светлое лето",
+        "from": "Серо-бежевый и мокко",
+        "to": "Серо-коричневый"
+      },
+      {
+        "palette": "Светлое лето",
+        "from": "Приглушённый тёмно-синий",
+        "to": "Дымчато-синий"
+      },
+      {
+        "palette": "Светлое лето",
+        "from": "Лиловый и сливовый",
+        "to": "Лилово-сливовый"
+      },
+      {
+        "palette": "Светлое лето",
+        "from": "Мятный и нефритовый",
+        "to": "Мятно-зелёный"
+      },
+      {
+        "palette": "Холодное лето",
+        "from": "Лиловый и сливовый",
+        "to": "Лилово-сливовый"
+      },
+      {
+        "palette": "Холодное лето",
+        "from": "Аква и бирюза",
+        "to": "Бирюзовый"
+      },
+      {
+        "palette": "Мягкое лето",
+        "from": "Тауп и какао",
+        "to": "Серо-коричневый"
+      },
+      {
+        "palette": "Мягкая осень",
+        "from": "Тауп и грибной",
+        "to": "Серо-бежевый"
+      },
+      {
+        "palette": "Мягкая осень",
+        "from": "Верблюжий и карамельный",
+        "to": "Карамельный"
+      },
+      {
+        "palette": "Мягкая осень",
+        "from": "Терракотовый и коричный",
+        "to": "Терракотовый"
+      },
+      {
+        "palette": "Мягкая осень",
+        "from": "Шалфей и нефрит",
+        "to": "Шалфейно-зелёный"
+      },
+      {
+        "palette": "Мягкая осень",
+        "from": "Лососевый и абрикосовый",
+        "to": "Абрикосово-лососевый"
+      },
+      {
+        "palette": "Мягкая осень",
+        "from": "Медовый и горчичный",
+        "to": "Медово-горчичный"
+      },
+      {
+        "palette": "Тёплая осень",
+        "from": "Тёплый серо-коричневый",
+        "to": "Серо-коричневый"
+      },
+      {
+        "palette": "Тёплая осень",
+        "from": "Бежевый и верблюжий",
+        "to": "Тёплый бежевый"
+      },
+      {
+        "palette": "Тёплая осень",
+        "from": "Карамельный и каштановый",
+        "to": "Тёплый коричневый"
+      },
+      {
+        "palette": "Тёплая осень",
+        "from": "Терракотовый и кирпичный",
+        "to": "Терракотовый"
+      },
+      {
+        "palette": "Тёплая осень",
+        "from": "Бирюзовый и павлиний",
+        "to": "Бирюзовый"
+      },
+      {
+        "palette": "Глубокая осень",
+        "from": "Кремовый и миндальный",
+        "to": "Кремово-бежевый"
+      },
+      {
+        "palette": "Глубокая осень",
+        "from": "Тёплый тауп и серый",
+        "to": "Тёплый серый"
+      },
+      {
+        "palette": "Глубокая осень",
+        "from": "Верблюжий и ореховый",
+        "to": "Тёплый коричневый"
+      },
+      {
+        "palette": "Глубокая осень",
+        "from": "Кирпичный и томатный",
+        "to": "Кирпично-красный"
+      },
+      {
+        "palette": "Глубокая осень",
+        "from": "Ржавый и оранжевый",
+        "to": "Тёмно-оранжевый"
+      },
+      {
+        "palette": "Глубокая зима",
+        "from": "Чёрный и угольный",
+        "to": "Чёрный и графит"
+      },
+      {
+        "palette": "Глубокая зима",
+        "from": "Вишнёвый и бордовый",
+        "to": "Бордовый"
+      },
+      {
+        "palette": "Глубокая зима",
+        "from": "Сливовый и фиолетовый",
+        "to": "Сливово-фиолетовый"
+      },
+      {
+        "palette": "Глубокая зима",
+        "from": "Глубокая бирюза и зелёный",
+        "to": "Тёмный сине-зелёный"
+      },
+      {
+        "palette": "Холодная зима",
+        "from": "Чёрный и угольный",
+        "to": "Чёрный и графит"
+      },
+      {
+        "palette": "Холодная зима",
+        "from": "Павлиний",
+        "to": "Сине-бирюзовый"
+      },
+      {
+        "palette": "Холодная зима",
+        "from": "Малиновый и розовый",
+        "to": "Малиново-розовый"
+      },
+      {
+        "palette": "Холодная зима",
+        "from": "Фуксия и маджента",
+        "to": "Фуксия"
+      },
+      {
+        "palette": "Яркая зима",
+        "from": "Изумрудный и зелёный",
+        "to": "Изумрудно-зелёный"
+      },
+      {
+        "palette": "Яркая зима",
+        "from": "Малиновый и розовый",
+        "to": "Малиново-розовый"
+      },
+      {
+        "palette": "Яркая зима",
+        "from": "Фуксия и маджента",
+        "to": "Фуксия"
+      }
+    ],
+    "roleChanges": 0,
+    "membershipChanges": 0,
+    "rationale": "Shorter umbrella labels only where they cover the existing swatches; preserve meaningful distinctions and personal labels. Roles reviewed for obvious contradictions; no new stylistic rules or role changes without evidence. Source roles and names retained."
+  }
 }
