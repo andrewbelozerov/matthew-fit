@@ -6,9 +6,17 @@ server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.se
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}/"
 results=[]
+screens=pathlib.Path("ux-screens")
+screens.mkdir(exist_ok=True)
+def snap(page,tag):
+    if page.viewport_size["width"]==390:
+        page.screenshot(path=str(screens/(tag+".png")),animations="disabled")
 def check(page,tag):
     assert not re.search(r"(?m)^\s*(undefined|null|NaN|\[object Object\])\s*$",page.locator("body").inner_text()),tag
-    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),tag+": horizontal overflow"
+    info=page.evaluate("""()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,inner:innerWidth,vw:visualViewport.width,offenders:[...document.querySelectorAll('#fit, #fit header, #fit main, #fit nav, #fit select, #fit .fabric, #fit .fabric-rows, #fit .fabric-family, #app-menu, #profile-editor')].map(e=>({tag:e.tagName,cls:e.className?.baseVal??e.className,x:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width,scroll:e.scrollWidth,client:e.clientWidth})).filter(e=>e.x< -1||e.right>innerWidth+1||e.scroll>e.client+1).slice(0,12)})""")
+    assert info["scroll"]<=inner_limit(page)+1,(tag,info)
+def inner_limit(page):
+    return page.viewport_size["width"]
 def action(page,k):
     page.locator(f'[data-action="{k}"]').click(timeout=7000)
 def menu(page):
@@ -20,18 +28,20 @@ def panel_bounds(page):
     v=page.evaluate("({x:visualViewport.offsetLeft,y:visualViewport.offsetTop,w:visualViewport.width,h:visualViewport.height})")
     assert rect["x"]>=v["x"]-1 and rect["y"]>=v["y"]-1 and rect["x"]+rect["width"]<=v["x"]+v["w"]+1 and rect["y"]+rect["height"]<=v["y"]+v["h"]+1,(rect,v)
 def run(browser,engine,width,height,theme):
+    tag=f"{engine}-{width}-{theme}"
+    print("CASE",tag,flush=True)
     ctx=browser.new_context(viewport={"width":width,"height":height},color_scheme=theme,has_touch=True)
     ctx.add_init_script("localStorage.setItem('matthew.fit.preview.welcome.v1','1')")
     page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url,wait_until="load")
     expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.9")
     check(page,"launch")
-    menu(page);panel_bounds(page);check(page,"root menu")
+    menu(page);panel_bounds(page);check(page,"root menu");snap(page,tag+"-menu")
     for k in ("send","paste","share-app","about","install-guide"):
         if page.locator(f'[data-action="{k}"]').count():
-            action(page,k);panel_bounds(page);check(page,k);action(page,"menu-back")
+            action(page,k);panel_bounds(page);check(page,k);snap(page,tag+"-"+k);action(page,"menu-back")
     action(page,"settings")
-    expect(page.locator("#profile-editor")).to_be_visible()
+    expect(page.locator("#profile-editor")).to_be_visible();snap(page,tag+"-editor")
     page.locator("#person-name").fill("QA")
     page.locator("#person-category").select_option("boy")
     page.locator("#person-age").fill("11")
@@ -43,6 +53,7 @@ def run(browser,engine,width,height,theme):
     assert json.loads(saved)["measurements"]["height"]["value"]==150
     action(page,"mode:colors")
     expect(page.locator("#palette-color")).to_have_value("Глубокая зима · персональная")
+    snap(page,tag+"-personal")
     opts=page.locator("#palette-color option").evaluate_all("els=>els.map(e=>e.value)")
     assert len(opts)==13
     for opt in opts:
@@ -50,18 +61,18 @@ def run(browser,engine,width,height,theme):
         expect(page.locator(".fabric-family").first).to_be_visible()
         check(page,opt)
         assert page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')")==saved
-    action(page,"mode:metrics");check(page,"measurements")
+    action(page,"mode:metrics");check(page,"measurements");snap(page,tag+"-metrics")
     action(page,"edit");page.locator("#person-age").fill("abc");action(page,"profile-save")
     expect(page.locator("#e-age")).not_to_be_empty()
     assert page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')")==saved
     action(page,"profile-cancel")
-    assert page.locator("#profile-editor form").evaluate("e=>e.inert")
+    assert page.locator("#profile-editor form").evaluate("e=>e.inert");snap(page,tag+"-confirm")
     action(page,"profile-continue")
     assert not page.locator("#profile-editor form").evaluate("e=>e.inert")
     action(page,"profile-cancel");action(page,"profile-discard")
     action(page,"mode:sizes")
     for k in ("base","daily","outer"):
-        action(page,"layer:"+k);check(page,k)
+        action(page,"layer:"+k);check(page,k);snap(page,tag+"-size-"+k)
         details=page.locator('[data-action^="detail:"]')
         if details.count():
             details.first.click();check(page,k+" detail");action(page,"close")
@@ -77,11 +88,18 @@ def run(browser,engine,width,height,theme):
     close(page)
     # resize while a menu or editor is open; simulates viewport shrink, not native OS keyboard
     menu(page);action(page,"paste");page.set_viewport_size({"width":width,"height":250});page.wait_for_timeout(150);panel_bounds(page)
-    action(page,"menu-back");action(page,"settings");page.wait_for_timeout(100)
+    snap(page,tag+"-short-paste");action(page,"menu-back");action(page,"settings");page.wait_for_timeout(100);snap(page,tag+"-short-editor")
     rect=page.locator("#profile-editor").bounding_box()
     assert rect["height"]<=251 and rect["width"]<=width+1,rect
     page.set_viewport_size({"width":width,"height":height});page.wait_for_timeout(150)
     action(page,"profile-cancel");close(page)
+    if width==390:
+        page.evaluate("document.documentElement.style.fontSize='32px'")
+        check(page,"200% sizes")
+        menu(page);panel_bounds(page);check(page,"200% menu");snap(page,tag+"-200-menu")
+        action(page,"settings");check(page,"200% editor");snap(page,tag+"-200-editor")
+        action(page,"profile-cancel");close(page);action(page,"mode:colors");check(page,"200% palette");snap(page,tag+"-200-color")
+        page.evaluate("document.documentElement.style.fontSize=''")
     page.reload(wait_until="load")
     assert json.loads(page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')"))["measurements"]["height"]["value"]==152
     # PWA cache and offline reload, actual browser SW
@@ -100,9 +118,18 @@ if __name__=="__main__":
                 browser=getattr(p,engine).launch()
                 try:
                     for width,height in ((320,667),(390,844),(768,1024)):
-                        for theme in ("light","dark"):run(browser,engine,width,height,theme)
+                        for theme in ("light","dark"):
+                            try:run(browser,engine,width,height,theme)
+                            except Exception as exc:
+                                results.append({"engine":engine,"width":width,"height":height,"theme":theme,"status":"FAIL","error":str(exc)})
+                                for c in list(browser.contexts):
+                                    for pg in c.pages:
+                                        try:pg.screenshot(path=str(screens/f"FAIL-{engine}-{width}-{theme}.png"))
+                                        except Exception:pass
+                                    c.close()
                 finally:browser.close()
     finally:
         server.shutdown()
         pathlib.Path("ux-browser-results.json").write_text(json.dumps(results,ensure_ascii=False,indent=2))
         print(json.dumps(results,ensure_ascii=False,indent=2))
+    assert len(results)==12 and all(r["status"]=="PASS" for r in results),"Browser acceptance failed"
