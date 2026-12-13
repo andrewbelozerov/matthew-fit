@@ -6,8 +6,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control","no-store")
         super().end_headers()
+class TestServer(http.server.ThreadingHTTPServer):
+    request_queue_size=64
+    allow_reuse_address=True
 def start_server(port=0):
-    srv=http.server.ThreadingHTTPServer(("127.0.0.1",port),functools.partial(Handler,directory=str(ROOT)))
+    srv=TestServer(("127.0.0.1",port),functools.partial(Handler,directory=str(ROOT)))
     threading.Thread(target=srv.serve_forever,daemon=True).start()
     return srv
 server=start_server()
@@ -26,6 +29,7 @@ def offline_reload(page,ctx,engine):
     server.server_close()
     try:
         page.reload(wait_until="load")
+        assert page.evaluate("!!navigator.serviceWorker.controller")
         return "origin-disconnected"
     finally:server=start_server(port)
 results=[]
@@ -57,7 +61,7 @@ def run(browser,engine,width,height,theme):
     ctx.add_init_script("localStorage.setItem('matthew.fit.preview.welcome.v1','1')")
     page=ctx.new_page(); errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(url,wait_until="load")
-    expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.9")
+    expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.10")
     check(page,"launch")
     menu(page);panel_bounds(page);check(page,"root menu");snap(page,tag+"-menu")
     for k in ("send","paste","share-app","about","install-guide"):
@@ -126,9 +130,13 @@ def run(browser,engine,width,height,theme):
     page.reload(wait_until="load")
     assert json.loads(page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')"))["measurements"]["height"]["value"]==152
     # PWA cache and offline reload, actual browser SW
-    page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller",timeout=15000)
+    try:page.wait_for_function("navigator.serviceWorker && navigator.serviceWorker.controller",timeout=15000)
+    except Exception as exc:
+        diagnostic=page.evaluate("""async()=>({registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({installing:r.installing?.state,waiting:r.waiting?.state,active:r.active?.state})),caches:await caches.keys()})""")
+        raise AssertionError(("Service Worker not controlling page",diagnostic)) from exc
     cache=page.evaluate("async()=>await caches.keys()")
-    assert any(k.endswith("-1.6.9") for k in cache),cache
+    assert page.evaluate("async()=>{const keys=await caches.keys();const c=await caches.open(keys.find(k=>k.endsWith(\"-1.6.10\")));return (await c.keys()).length}")==9
+    assert any(k.endswith("-1.6.10") for k in cache),cache
     offline_mode=offline_reload(page,ctx,engine);action(page,"mode:colors")
     expect(page.locator("#palette-color")).to_have_value("Глубокая зима · персональная")
     assert not errors,errors
