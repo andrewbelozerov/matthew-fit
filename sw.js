@@ -1,4 +1,4 @@
-const CACHE='matthew-fit-'+self.registration.scope+'-1.6.3';
+const CACHE='matthew-fit-'+self.registration.scope+'-1.6.4';
 const ASSETS=["./index.html", "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/favicon.ico", "./icons/favicon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-192.png", "./icons/maskable-512.png"];
 // No skipWaiting: do not replace the running app while a profile is being edited.
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -7,7 +7,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const requests=ASSETS.map(a=>new Request(new URL(a,self.registration.scope),{cache:'reload'}));
   const responses=await Promise.all(requests.map(r=>fetch(r)));
   if(responses.some(r=>!r.ok))throw Error('Incomplete release');
-  if(!(await responses[0].clone().text()).includes('<meta name="fit-build" content="1.6.3">'))throw Error('Wrong HTML release');
+  if(!(await responses[0].clone().text()).includes('<meta name="fit-build" content="1.6.4">'))throw Error('Wrong HTML release');
   await Promise.all(requests.map((r,i)=>cache.put(r,responses[i])));
  }catch(e){await caches.delete(CACHE);throw e}
 })()));
