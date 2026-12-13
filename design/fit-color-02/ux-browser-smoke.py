@@ -4,13 +4,15 @@ from playwright.sync_api import sync_playwright, expect
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 class Handler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
-        self.send_header("Cache-Control","no-store")
+        if self.server.no_store:
+            self.send_header("Cache-Control","no-store")
         super().end_headers()
 class TestServer(http.server.ThreadingHTTPServer):
     request_queue_size=64
     allow_reuse_address=True
-def start_server(port=0):
+def start_server(port=0,no_store=True):
     srv=TestServer(("127.0.0.1",port),functools.partial(Handler,directory=str(ROOT)))
+    srv.no_store=no_store
     threading.Thread(target=srv.serve_forever,daemon=True).start()
     return srv
 server=start_server()
@@ -154,14 +156,23 @@ def upgrade(browser,engine):
         for f in assets:
             dest=ROOT/f;dest.parent.mkdir(parents=True,exist_ok=True)
             dest.write_bytes(subprocess.check_output(["git","show",baseline+":"+f],cwd=original))
-        server=start_server()
+        # Seed an actual installed baseline under ordinary HTTP headers. The old
+        # parallel worker stalls on the synthetic no-store origin in Chromium.
+        # Do not alter the pinned 1.6.5 source or bypass its Service Worker.
+        server=start_server(no_store=False)
         url=f"http://127.0.0.1:{server.server_port}/"
         ctx=browser.new_context(viewport={"width":390,"height":844})
         ctx.add_init_script("localStorage.setItem('matthew.fit.preview.welcome.v1','1')")
+        stage="baseline-install"
+        page=None
         try:
+            print("UPGRADE",engine,stage,flush=True)
             page=ctx.new_page();page.goto(url,wait_until="load")
             expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.5")
             page.wait_for_function("!!navigator.serviceWorker.controller",timeout=20000)
+            assert page.evaluate('''async()=>{const k=(await caches.keys()).find(k=>k.endsWith("-1.6.5"));return !!k && (await (await caches.open(k)).keys()).length===9}'''),"Baseline cache incomplete"
+            stage="baseline-profile"
+            print("UPGRADE",engine,stage,flush=True)
             menu(page);action(page,"settings")
             page.locator("#person-name").fill("QA upgrade")
             page.locator("#person-category").select_option("boy")
@@ -170,14 +181,22 @@ def upgrade(browser,engine):
             page.locator("#m-height").fill("150")
             action(page,"profile-save");close(page)
             menu(page);action(page,"settings");page.locator("#m-height").fill("153")
+            stage="candidate-waiting"
+            print("UPGRADE",engine,stage,flush=True)
             for f in assets:shutil.copyfile(original/f,ROOT/f)
+            server.no_store=True
             page.evaluate("async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()}")
             page.wait_for_function("async()=>!!(await navigator.serviceWorker.getRegistration()).waiting",timeout=20000)
+            assert page.evaluate('''async()=>{const keys=await caches.keys();return keys.some(k=>k.endsWith("-1.6.5")) && !!keys.find(k=>k.endsWith("-1.6.10")) && (await (await caches.open(keys.find(k=>k.endsWith("-1.6.10")))).keys()).length===9}'''),"Old or candidate cache incomplete"
+            stage="save-open-editor"
+            print("UPGRADE",engine,stage,flush=True)
             expect(page.locator("#m-height")).to_have_value("153")
             expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.5")
             action(page,"profile-save");close(page)
             saved=page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')")
             assert json.loads(saved)["measurements"]["height"]["value"]==153
+            stage="candidate-activation"
+            print("UPGRADE",engine,stage,flush=True)
             page.close()
             page=ctx.new_page()
             # No old controlled client remains; activation is asynchronous.
@@ -191,7 +210,19 @@ def upgrade(browser,engine):
             action(page,"mode:colors")
             expect(page.locator("#palette-color")).to_have_value("Глубокая зима · персональная")
             assert not any(k.endswith("-1.6.5") for k in page.evaluate("async()=>await caches.keys()"))
-            results.append({"engine":engine,"test":"upgrade 1.6.5 to 1.6.10","status":"PASS"})
+            stage="candidate-offline-restart"
+            print("UPGRADE",engine,stage,flush=True)
+            offline_mode=offline_reload(page,ctx,engine)
+            expect(page.locator('meta[name="fit-build"]')).to_have_attribute("content","1.6.10")
+            assert page.evaluate("localStorage.getItem('matthew.fit.preview.profile.v1')")==saved
+            results.append({"engine":engine,"test":"upgrade 1.6.5 to 1.6.10","offline":offline_mode,"status":"PASS"})
+        except Exception as exc:
+            diagnostic={}
+            if page is not None and not page.is_closed():
+                try:
+                    diagnostic=page.evaluate("""async()=>({registrations:(await navigator.serviceWorker.getRegistrations()).map(r=>({installing:r.installing?.state,waiting:r.waiting?.state,active:r.active?.state})),controller:navigator.serviceWorker.controller?.state,caches:await caches.keys()})""")
+                except Exception:pass
+            raise AssertionError(f"Upgrade stage={stage}; diagnostic={diagnostic}; error={exc}") from exc
         finally:
             ctx.close();server.shutdown();server.server_close()
             ROOT=original;server=start_server(port);url=f"http://127.0.0.1:{port}/"
