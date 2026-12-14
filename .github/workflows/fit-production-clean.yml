@@ -6,6 +6,8 @@ on:
       - index.html
       - sw.js
       - design/fit-color-02/production-clean-smoke.py
+      - design/fit-color-02/profile-transition-smoke.py
+      - design/fit-color-02/measurement-smoke.py
       - .github/workflows/fit-production-clean.yml
   workflow_dispatch:
 permissions:
@@ -13,7 +15,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +26,8 @@ jobs:
       - run: python design/fit-color-02/production-clean-smoke.py
       - run: python design/fit-color-02/measurement-smoke.py
         if: always()
+      - run: python design/fit-color-02/profile-transition-smoke.py
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,3 +37,5 @@ jobs:
             clean-screens/
             measurement-results.json
             measurement-screens/
+            transition-results.json
+            transition-screens/
