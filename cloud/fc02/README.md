@@ -1,0 +1,2 @@
+# FC-02 isolated laboratory
+Synthetic only. Base 5b66c4b539b5740e7925ed470103768ee056cf57. Real MDS DOM and SIZE6 extracted from index.html lines 251–360 and 361–619; measurements slice, not full FIT. No production publication. Database binding DB. Administrator provisions independently verified invitations via D1; raw credentials never committed. No migration. Full UX, durable offline PWA, user-facing enrollment and operational hardening remain FC-03/04.
