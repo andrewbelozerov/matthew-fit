@@ -1,0 +1,3 @@
+# Keep development notes and test fixtures out of the Pages site.
+exclude:
+  - design
